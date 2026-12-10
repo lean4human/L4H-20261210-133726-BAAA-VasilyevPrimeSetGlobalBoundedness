@@ -24,6 +24,30 @@
           "value": "素数集给出了一个确定的算术例子，可用来研究轨道对素数的访问如何影响长期行为，因为只有访问素数时才会上升。解答将确定这一映射是否存在趋于无穷大的轨道。"
         }
       },
+      "review": {
+        "boundary_cases": "The start 1 stays at 1, the prime 2 takes the up branch, and the Lean initial-time witness can be zero while the period witness can be one.",
+        "correspondence": {
+          "conclusion": "Each such orbit must have a repeated state at times m and m + p, with m nonnegative and p positive. Its bound may depend on the starting value.",
+          "correspondence": "The two Lean divisions encode the ceilings by integer parity. A time-separated equality propagates along a deterministic orbit, and an orbit bounded by a positive integer must repeat.",
+          "definitions": "In equation (1.1) the current input uses the ceiling of 3x/2 if it belongs to S and the ceiling of x/2 otherwise. In this entry S is precisely the set of primes.",
+          "hypotheses": "Every starting value is a positive integer. Lean ranges over natural numbers with premise 0 < x, and the step predicate fixes membership to Nat.Prime.",
+          "reviewer": "site-review-WDkjv1bdIN4JtqkMEl_UkHz6_C8j2ugoOw7S7LkrpIY",
+          "scope": "This is the fixed prime entry of Table 3.1. Question 7.14 and Appendix A describe tested starts up to 10^7, and the target covers every positive start without specifying the terminal cycle.",
+          "source_statement": "The prime entry in the last row of Table 3.1, p. 15, asks whether the map is bounded in the sense defined after Definition 1.1, p. 2."
+        },
+        "dependencies": "The frozen source imports Mathlib.Data.Nat.Prime.Basic and Mathlib.Logic.Function.Iterate. The mathematical translation uses elementary arithmetic and finiteness of bounded integer intervals.",
+        "domains": "The paper domain is P of positive integers. The Lean map acts on natural numbers and preserves positivity on P. Time includes zero, and the period is positive.",
+        "evidence": {
+          "audit_sha256": "4b4196b13cae329381b3bcf25e8b64ef20f747c1990c5ce567d9362856da5fff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1325fbbaf33e15ce4439d8bd8a98b8c8fcded690da730b827a2e18b71bf20894"
+        },
+        "nonvacuity": "The positive start 1 supplies an actual instance with period one, and the start 2 exercises the prime branch of the same map.",
+        "preparer": "site-publication-e932591c4610f4a0bf226c35898444ecfc853d88",
+        "reviewer": "site-review-WDkjv1bdIN4JtqkMEl_UkHz6_C8j2ugoOw7S7LkrpIY",
+        "source_sha256": "0311c1720cb2dc312d99e6e52b0c67f265bbedd703fe07c4f78e3eae564642c3",
+        "target_digest": "a67486f04b4f05ec68278dbe78314a990cee1b0a2aa5afce925beb386c4527ed"
+      },
       "source": {
         "authors": [
           "Oleg Vasilyev"
@@ -34,7 +58,7 @@
         "revision": "e932591c4610f4a0bf226c35898444ecfc853d88",
         "sha256": "0311c1720cb2dc312d99e6e52b0c67f265bbedd703fe07c4f78e3eae564642c3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a67486f04b4f05ec68278dbe78314a990cee1b0a2aa5afce925beb386c4527ed"
     }
   }

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The even prime 2 belongs to S and maps to 3. The integer 1 is outside S and maps to itself.",
+      "clause": "prime-set",
+      "conclusion": "At a prime iterate the map takes the up step, and at every other positive iterate it takes the down step.",
+      "definitions": "The paper specializes the up-step set S to all primes. Nat.Prime x is the defining membership predicate in VasilyevPrimeSet.step.",
+      "dependencies": "The target uses the Nat.Prime predicate from Mathlib.Data.Nat.Prime.Basic together with natural-number arithmetic.",
+      "hypotheses": "The only choice of the up-step set in this registration is the set of all positive prime integers. The target assumes a positive starting value.",
+      "nonvacuity": "The same map has a down-branch input at 1 and an up-branch input at 2, both in the quantified positive domain.",
+      "quantifiers": "The choice of S is fixed before the universal quantifier over positive starting values. The branch test applies at each current iterate.",
+      "scope_and_credit": "Vasilyev names the primes among the open cases in Table 3.1, p. 15. This clause fixes the prime specialization of his map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication excludes x = 0, includes x = 1 and allows m = 0. The period restriction includes p = 1.",
+      "clause": "positive-domain",
+      "conclusion": "The proposition covers every positive integer start and allows the earlier occurrence in a witnessing pair to be at any time m, including zero.",
+      "definitions": "The paper uses N for the positive integers at the end of p. 1. The manuscript calls this set P, and calls the natural-number time domain N_0.",
+      "dependencies": "Lean natural numbers provide 0 and the positivity test. The positivity of the iterates follows from ceil(a/2) being positive for a positive integer a.",
+      "hypotheses": "The single premise on the starting value is positivity. The two ceiling branches take positive values on positive inputs, so every iterate stays in P.",
+      "nonvacuity": "The start x = 1 satisfies 0 < x, and its fixed orbit illustrates both the zero initial time and the period-one case.",
+      "quantifiers": "For every x in the Lean natural numbers, the implication requires 0 < x. The time m ranges over all natural numbers and the period p is positive.",
+      "scope_and_credit": "The positive domain is from Vasilyev at the end of p. 1. The split between positive inputs and nonnegative times is the manuscript and Lean notation for that setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a = 2k the quotient is k, and for a = 2k + 1 it is k + 1. In particular the prime 2 maps to 3 and the nonprime 1 stays at 1.",
+      "clause": "ceiling-branches",
+      "conclusion": "The Lean step computes ceil(3x/2) on prime inputs and ceil(x/2) on the complementary positive inputs, with output in P in either case.",
+      "definitions": "For a natural number a, division in (a + 1) / 2 rounds down and yields ceil(a/2). Taking a = 3x or a = x gives exactly the two branches.",
+      "dependencies": "This correspondence uses definition 1.1 and equation (1.1) on p. 2, Nat.Prime, and the parity identity for natural-number division.",
+      "hypotheses": "Primality of the current input selects the numerator 3x on the up branch and x on the down branch. These arithmetic numerators are positive on P.",
+      "nonvacuity": "Both branches occur. For instance, prime input 3 rounds 9/2 up to 5 and nonprime input 4 halves to 2.",
+      "quantifiers": "The branch equation applies to each positive current value x, including those reached after time zero, for the one fixed prime set.",
+      "scope_and_credit": "Vasilyev defines both steps in Definition 1.1. The Lean division expressions are an exact arithmetic encoding for the prime-set instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A cycle may start at time zero, a fixed point gives period one, and a positive multiple of the least period also witnesses the equality.",
+      "clause": "eventual-periodicity",
+      "conclusion": "The equality of iterates asserts one positive-time return to an earlier state. Determinism propagates that equality to every subsequent pair of times separated by p.",
+      "definitions": "Lean iterates use Function.iterate. The two sides evaluate the same VasilyevPrimeSet.step orbit at times m + p and m.",
+      "dependencies": "The exact iterate expression comes from Mathlib.Logic.Function.Iterate, with the behavior after a repetition following from composition of the same function.",
+      "hypotheses": "The premises are the fixed prime-set dynamics and a positive initial value. The positivity of p ensures that the two times are distinct.",
+      "nonvacuity": "At x = 1, the values at times zero and one both equal 1, so m = 0 and p = 1 witness a concrete instance of the target.",
+      "quantifiers": "After each positive start x there exist natural m and p with p > 0. The witnesses may depend on x.",
+      "scope_and_credit": "Vasilyev defines a bounded map by eventual periodicity of all orbits on p. 2 and leaves the prime case open in Table 3.1. The Lean target is the affirmative proposition asked there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero is among the bounded values, so any bound B is at least the positive start x. The orbit from 1 has B = 1.",
+      "clause": "orbitwise-bound",
+      "conclusion": "A bounded orbit repeats by the pigeonhole principle. A repeated value at distinct times gives a finite prefix and a periodic tail, whose maximum bounds all iterates.",
+      "definitions": "The displayed bound is on the values of one orbit. A finite collection of visited positive integers admits a positive upper bound.",
+      "dependencies": "The equivalence uses finiteness of a bounded integer interval, the pigeonhole principle and propagation of equality by iteration.",
+      "hypotheses": "The equivalence uses positive integer orbit values and deterministic iteration of the same map. Each interval of positive integers up to B is finite.",
+      "nonvacuity": "The fixed orbit from 1 supplies both a positive bound and a positive period. The quantified condition applies to the same map at every start.",
+      "quantifiers": "For each positive x there exists a positive B such that the iterate at every natural time n is at most B. The Lean period witnesses may depend on the same x.",
+      "scope_and_credit": "The per-orbit inequality is the manuscript’s equivalent expression of Vasilyev’s p. 2 definition of boundedness. Question 7.14 reports finite computations and Table 3.1 supplies the open prime case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1325fbbaf33e15ce4439d8bd8a98b8c8fcded690da730b827a2e18b71bf20894",
+  "repository": "lean4human/L4H-20261210-133726-BAAA-VasilyevPrimeSetGlobalBoundedness",
+  "reviewer_operation": "site-review-WDkjv1bdIN4JtqkMEl_UkHz6_C8j2ugoOw7S7LkrpIY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The last row of Table 3.1, p. 15, names the primes as a fixed open case. The end of p. 1 and Definition 1.1 and equation (1.1) on p. 2 supply the positive domain, the membership test and both ceiling branches. The paragraph beginning “An orbit of a map” defines boundedness by eventual periodicity. The frozen source and Lean account for all these conditions, with the displayed start-dependent bound equivalent to the Lean repetition condition. Question 7.14 and Appendix A describe finite evidence, and the paper assigns no particular terminal cycle to the open prime case.",
+  "source_digest": "0311c1720cb2dc312d99e6e52b0c67f265bbedd703fe07c4f78e3eae564642c3",
+  "target_id": "proposition"
+}
