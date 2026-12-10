@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix $S$ to be the set of all primes.",
+      "id": "prime-set",
+      "lean_fragment": "Nat.Prime x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P=\\{1,2,3,\\ldots\\}$, let $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$",
+      "id": "positive-domain",
+      "lean_fragment": "∀ x : ℕ, 0 < x →\n    ∃ m p : ℕ, 0 < p ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nT_S(x)=\n\\begin{cases}\n\\left\\lceil \\dfrac{3x}{2}\\right\\rceil & x\\in S,\\\\\n\\left\\lceil \\dfrac{x}{2}\\right\\rceil & x\\notin S.\n\\end{cases}\n$$",
+      "id": "ceiling-branches",
+      "lean_fragment": "if Nat.Prime x then (3 * x + 1) / 2 else (x + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\forall x_0\\in P\\;\\exists m\\in\\mathbb{N}_0\\;\\exists p\\in P,\\qquad\nT_S^{m+p}(x_0)=T_S^m(x_0).\n$$",
+      "id": "eventual-periodicity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ x : ℕ, 0 < x →\n    ∃ m p : ℕ, 0 < p ∧\n      (VasilyevPrimeSet.step)^[m + p] x = (VasilyevPrimeSet.step)^[m] x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A bounded positive integer orbit has a repetition. A repetition in turn gives a finite initial segment followed by a cycle. Thus the question is equivalent to the following bound, with $B$ allowed to depend on $x_0$.\n\n$$\n\\forall x_0\\in P\\;\\exists B\\in P\\;\\forall n\\in\\mathbb{N}_0,\\qquad\nT_S^n(x_0)\\le B.\n$$",
+      "id": "orbitwise-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ x : ℕ, 0 < x →\n    ∃ m p : ℕ, 0 < p ∧\n      (VasilyevPrimeSet.step)^[m + p] x = (VasilyevPrimeSet.step)^[m] x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e932591c4610f4a0bf226c35898444ecfc853d88",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target uses natural-number division for both ceiling branches and captures eventual periodicity by equality of two iterates separated by a positive time. On positive integer orbits this is equivalent to a bound depending on the starting value.",
+      "credit": "Oleg Vasilyev lists the prime case as open in Table 3.1 of arXiv:2611.20344v2, p. 15. His Question 7.14 and Appendix A report finite computations for all positive starts at most 10^7.",
+      "motivation": "The fixed prime set links the long-term behavior of an orbit to the times when it visits a prime, since those visits alone cause an up step. The question asks whether any positive starting value can escape to infinity.",
+      "statement": "Fix $S$ to be the set of all primes. Is the orbit of every positive integer under $T_S$ bounded? In the paper’s terminology, this asks whether every orbit is eventually periodic.\n\n$$\n\\forall x_0\\in P\\;\\exists m\\in\\mathbb{N}_0\\;\\exists p\\in P,\\qquad\nT_S^{m+p}(x_0)=T_S^m(x_0).\n$$",
+      "title": "Are all orbits of Vasilyev’s prime-set map bounded?"
+    },
+    "zh": {
+      "contribution": "冻结目标用自然数除法表达两个向上取整分支，并要求每个正起点都有相隔正步数的两个相等迭代值。这与每条轨道分别有界等价。",
+      "credit": "奥列格·瓦西里耶夫在 arXiv:2611.20344v2 第 15 页表 3.1 将素数集情形列为开放。第 7.14 问与附录 A 报告了不超过 10^7 的正整数起点的有限计算。",
+      "motivation": "在这个固定的映射中，只有当前位置为素数时轨道才会上升。原问题考察对素数的访问能否使某个正整数起点的轨道趋于无穷大。",
+      "statement": "固定 $S$ 为全体素数的集合。每个正整数在 $T_S$ 下的轨道是否有界？按原文定义，这等价于问每条轨道是否最终周期。\n\n$$\n\\forall x_0\\in P\\;\\exists m\\in\\mathbb{N}_0\\;\\exists p\\in P,\\qquad\nT_S^{m+p}(x_0)=T_S^m(x_0).\n$$",
+      "title": "瓦西里耶夫的素数集映射中，所有轨道都有界吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133726-BAAA-VasilyevPrimeSetGlobalBoundedness",
+  "review_scope": {
+    "boundary_cases": "The start 1 stays at 1, the prime 2 takes the up branch, and the Lean initial-time witness can be zero while the period witness can be one.",
+    "correspondence": {
+      "conclusion": "Each such orbit must have a repeated state at times m and m + p, with m nonnegative and p positive. Its bound may depend on the starting value.",
+      "correspondence": "The two Lean divisions encode the ceilings by integer parity. A time-separated equality propagates along a deterministic orbit, and an orbit bounded by a positive integer must repeat.",
+      "definitions": "In equation (1.1) the current input uses the ceiling of 3x/2 if it belongs to S and the ceiling of x/2 otherwise. In this entry S is precisely the set of primes.",
+      "hypotheses": "Every starting value is a positive integer. Lean ranges over natural numbers with premise 0 < x, and the step predicate fixes membership to Nat.Prime.",
+      "reviewer": "site-review-WDkjv1bdIN4JtqkMEl_UkHz6_C8j2ugoOw7S7LkrpIY",
+      "scope": "This is the fixed prime entry of Table 3.1. Question 7.14 and Appendix A describe tested starts up to 10^7, and the target covers every positive start without specifying the terminal cycle.",
+      "source_statement": "The prime entry in the last row of Table 3.1, p. 15, asks whether the map is bounded in the sense defined after Definition 1.1, p. 2."
+    },
+    "dependencies": "The frozen source imports Mathlib.Data.Nat.Prime.Basic and Mathlib.Logic.Function.Iterate. The mathematical translation uses elementary arithmetic and finiteness of bounded integer intervals.",
+    "domains": "The paper domain is P of positive integers. The Lean map acts on natural numbers and preserves positivity on P. Time includes zero, and the period is positive.",
+    "nonvacuity": "The positive start 1 supplies an actual instance with period one, and the start 2 exercises the prime branch of the same map.",
+    "preparer": "site-publication-e932591c4610f4a0bf226c35898444ecfc853d88",
+    "reviewer": "site-review-WDkjv1bdIN4JtqkMEl_UkHz6_C8j2ugoOw7S7LkrpIY",
+    "source_sha256": "0311c1720cb2dc312d99e6e52b0c67f265bbedd703fe07c4f78e3eae564642c3",
+    "target_digest": "a67486f04b4f05ec68278dbe78314a990cee1b0a2aa5afce925beb386c4527ed"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oleg Vasilyev"
+    ],
+    "locator": "§3.5, “Density is not the measure,” Table 3.1, last row, printed and PDF p. 15. The map column says “open for the odd and the even numbers and the primes.”",
+    "path": "README.md",
+    "prior_credit": "Vasilyev reports that every positive starting point up to $10^7$ reaches one of the cycles $(1)$, $(2,3,5,8,4)$ and $(31,47,71,107,161,81,41,62)$ (§7.14 and Appendix A). In §3.1 he uses Nagura’s theorem and a finite check to show that the prime set has only one barrier, $B=1$.",
+    "revision": "e932591c4610f4a0bf226c35898444ecfc853d88",
+    "sha256": "0311c1720cb2dc312d99e6e52b0c67f265bbedd703fe07c4f78e3eae564642c3"
+  },
+  "source_digest": "0311c1720cb2dc312d99e6e52b0c67f265bbedd703fe07c4f78e3eae564642c3",
+  "sources": {
+    "README.md": {
+      "sha256": "0311c1720cb2dc312d99e6e52b0c67f265bbedd703fe07c4f78e3eae564642c3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.Logic.Function.Iterate\n\nopen scoped Function\n\n/-- Vasilyev's map with the up-step set equal to the set of all primes.\nBoth ceiling steps are written using natural-number division. -/\nnoncomputable def VasilyevPrimeSet.step (x : ℕ) : ℕ := by\n  classical\n  exact if Nat.Prime x then (3 * x + 1) / 2 else (x + 1) / 2\n\n/-- Table 3.1 asks whether every orbit from a positive integer is eventually periodic. -/\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℕ, 0 < x →\n    ∃ m p : ℕ, 0 < p ∧\n      (VasilyevPrimeSet.step)^[m + p] x = (VasilyevPrimeSet.step)^[m] x\n",
+    "state": "preparing",
+    "target_digest": "a67486f04b4f05ec68278dbe78314a990cee1b0a2aa5afce925beb386c4527ed"
+  },
+  "target_id": "proposition"
+}
